@@ -1,0 +1,32 @@
+{
+  "name": "oturum",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c magenta,cyan \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --workspace @oturum/api",
+    "dev:web": "npm run dev --workspace @oturum/web",
+    "build": "npm run build --workspace @oturum/api && npm run build --workspace @oturum/web",
+    "start": "concurrently -k -n API,WEB -c magenta,cyan \"npm run start --workspace @oturum/api\" \"npm run start --workspace @oturum/web\"",
+    "lint": "npm run lint --workspace @oturum/api && npm run lint --workspace @oturum/web",
+    "typecheck": "npm run typecheck --workspace @oturum/api && npm run typecheck --workspace @oturum/web",
+    "test": "npm run test --workspace @oturum/api",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.4"
+  },
+  "allowScripts": {
+    "argon2@0.45.1": true,
+    "esbuild@0.28.2": true,
+    "unrs-resolver@1.12.2": true,
+    "fsevents@2.3.3": true
+  }
+}
