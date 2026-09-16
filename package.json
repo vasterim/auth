@@ -21,7 +21,7 @@
     "npm": ">=10.0.0"
   },
   "devDependencies": {
-    "concurrently": "^10.0.4"
+    "concurrently": "^10.0.5"
   },
   "allowScripts": {
     "argon2@0.45.1": true,
